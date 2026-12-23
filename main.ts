@@ -10,8 +10,10 @@
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const inputDir = "/input";
-const outputDir = "/output";
+// The sandbox mounts /input and /output; the local process driver passes
+// the same two directories through the environment instead.
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 const inputName = readdirSync(inputDir).find((name) => name.endsWith(".in"));
 if (inputName === undefined) {
